@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Co-op search automation loop</title>
+  <desc id="d">Six steps in a loop: scan, score, package, people, apply, learn. An AI agent does the first four, a person does the last two.</desc>
+  <style>
+    .card { fill: #111a2e; }
+    .h { fill: #f2f5fb; font-size: 22px; font-weight: 700; }
+    .sub { fill: #9fb0cc; font-size: 13.5px; }
+    .box { fill: #1a2640; stroke: #34466a; stroke-width: 1.5; animation: lit 12s linear infinite; }
+    .name { fill: #f2f5fb; font-size: 17px; font-weight: 700; text-anchor: middle; }
+    .what { fill: #b8c5dc; font-size: 11.5px; text-anchor: middle; }
+    .tag { font-size: 11px; font-weight: 700; text-anchor: middle; }
+    .ai { fill: #8fc1ff; }
+    .me { fill: #7fe0a8; }
+    .rail { stroke: #34466a; stroke-width: 2; fill: none; }
+    .back { stroke: #4a618f; stroke-width: 2; fill: none; stroke-dasharray: 6 7; animation: flow 1.2s linear infinite; }
+    .num { fill: #f2f5fb; font-size: 20px; font-weight: 700; text-anchor: middle; }
+    .lab { fill: #9fb0cc; font-size: 11.5px; text-anchor: middle; }
+    .b1 { animation-delay: -1s; } .b2 { animation-delay: 1s; } .b3 { animation-delay: 3s; }
+    .b4 { animation-delay: 5s; } .b5 { animation-delay: 7s; } .b6 { animation-delay: 9s; }
+    @keyframes lit {
+      0% { fill: #2c4c8c; stroke: #a9c6ff; }
+      16% { fill: #2c4c8c; stroke: #a9c6ff; }
+      22% { fill: #1a2640; stroke: #34466a; }
+      100% { fill: #1a2640; stroke: #34466a; }
+    }
+    @keyframes flow { to { stroke-dashoffset: 13; } }
+    @media (prefers-reduced-motion: reduce) { .box, .back { animation: none; } .dot { display: none; } }
+  </style>
+
+  <rect class="card" x="0" y="0" width="960" height="380" rx="18"/>
+  <text class="h" x="36" y="48">My co-op search, run as a process</text>
+  <text class="sub" x="36" y="72">An AI agent does the repeatable steps. I keep the judgment, and I send everything myself.</text>
+
+  <path class="rail" d="M100 160 H860"/>
+  <path class="back" d="M860 216 C 860 262, 100 262, 100 216"/>
+
+  <g>
+    <rect class="box b1" x="35" y="104" width="130" height="112" rx="12"/>
+    <text class="name" x="100" y="140">1 Scan</text>
+    <text class="what" x="100" y="162">new postings,</text>
+    <text class="what" x="100" y="178">3 times a day</text>
+    <text class="tag ai" x="100" y="202">AI AGENT</text>
+  </g>
+  <g>
+    <rect class="box b2" x="187" y="104" width="130" height="112" rx="12"/>
+    <text class="name" x="252" y="140">2 Score</text>
+    <text class="what" x="252" y="162">fit 0 to 100,</text>
+    <text class="what" x="252" y="178">my rubric</text>
+    <text class="tag ai" x="252" y="202">AI AGENT</text>
+  </g>
+  <g>
+    <rect class="box b3" x="339" y="104" width="130" height="112" rx="12"/>
+    <text class="name" x="404" y="140">3 Package</text>
+    <text class="what" x="404" y="162">resume, letter,</text>
+    <text class="what" x="404" y="178">12 checks</text>
+    <text class="tag ai" x="404" y="202">AI DRAFTS</text>
+  </g>
+  <g>
+    <rect class="box b4" x="491" y="104" width="130" height="112" rx="12"/>
+    <text class="name" x="556" y="140">4 People</text>
+    <text class="what" x="556" y="162">peer, alum,</text>
+    <text class="what" x="556" y="178">manager per job</text>
+    <text class="tag ai" x="556" y="202">AI FINDS</text>
+  </g>
+  <g>
+    <rect class="box b5" x="643" y="104" width="130" height="112" rx="12"/>
+    <text class="name" x="708" y="140">5 Apply</text>
+    <text class="what" x="708" y="162">I review, submit</text>
+    <text class="what" x="708" y="178">and send notes</text>
+    <text class="tag me" x="708" y="202">ME</text>
+  </g>
+  <g>
+    <rect class="box b6" x="795" y="104" width="130" height="112" rx="12"/>
+    <text class="name" x="860" y="140">6 Learn</text>
+    <text class="what" x="860" y="162">chat notes change</text>
+    <text class="what" x="860" y="178">the rules</text>
+    <text class="tag me" x="860" y="202">ME</text>
+  </g>
+
+  <circle class="dot" r="7" fill="#ffd166" stroke="#111a2e" stroke-width="2">
+    <animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.8333;1" keyPoints="0;1;1" path="M100 104 H860"/>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.02;0.82;0.86;1" values="0;1;1;0;0"/>
+  </circle>
+
+  <text class="sub" x="480" y="282" text-anchor="middle">the loop starts again with the next scan</text>
+
+  <g>
+    <text class="num" x="150" y="328">570+</text><text class="lab" x="150" y="348">postings scored</text>
+    <text class="num" x="370" y="328">60+</text><text class="lab" x="370" y="348">packages built</text>
+    <text class="num" x="590" y="328">140+</text><text class="lab" x="590" y="348">contacts tracked</text>
+    <text class="num" x="810" y="328">1 to 2 h</text><text class="lab" x="810" y="348">saved a day (my estimate)</text>
+  </g>
+</svg>

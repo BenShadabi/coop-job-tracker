@@ -28,6 +28,14 @@ Also: a weekly application goal with a streak, and light and dark themes.
 |---|---|---|
 | ![Jobs tab](docs/img/jobs.png) | ![Trends tab](docs/img/trends.png) | ![Phone](docs/img/mobile-hot.png) |
 
+## The automation model
+
+The tracker is one part of a process I run every day: scan, score, package, people, apply, learn. An AI agent does the repeatable steps and I keep the judgment, and I submit and send everything myself.
+
+![Animated workflow: scan, score, package, people, apply, learn](docs/img/workflow.svg)
+
+So far it has scored 570+ postings, built 60+ application packages and tracked 140+ contacts, and it saves me about 1 to 2 hours a day (my own estimate). The full write-up, with the controls and how the same pattern fits a finance or operations team, is in [docs/automation-model.md](docs/automation-model.md).
+
 ## Why I built it
 
 Most postings close within two weeks, and I was losing time to copying the same details between tabs. I wanted one page that shows what is new, what I have already prepared and what I have applied to. I built it with Claude Code and use it every day in my own search. I can explain how every part works, and `docs/how-it-works.md` walks through it.
@@ -74,7 +82,7 @@ python tools/capture.py
 ```
 index.html        the whole page (HTML, CSS and JavaScript, no build step)
 demo-db.js        sample data and a small localStorage database
-docs/             how it works, data model and screenshots
+docs/             how it works, the automation model, data model and screenshots
 tools/capture.py  rebuilds the screenshots and the demo GIF
 ```
 
