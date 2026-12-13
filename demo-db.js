@@ -1,23 +1,38 @@
-/* Demo and local database for the Co-op Job Tracker.
- *
- * The page talks to a small database API: db.collection(name).onSnapshot(cb) and
- * db.doc("jobs/<id>").update(fields). In the original build that was a shared database.
- * Here it is a few lines of localStorage, seeded with made-up postings, so you can open
- * index.html and try every tab. Your clicks (Applied, Going, Hide) are saved in your browser.
- *
- * To use your own data, replace SEED below or point window.demoDb at any store that
- * returns the same shape (see docs/data-model.md).
- */
+/* Made-up sample data + a tiny browser database. All names and companies are invented. © 2026 Benyamin Shadabi */
 (function () {
-  var DAY = 86400000, now = Date.now();
+  var DAY = 86400000, now = Date.now(), KEY = 'jobKitDemo.v2';
+  var d = function (n) { return new Date(now + n * DAY).toISOString().slice(0, 10); };
+  var t = new Date(now - 3 * 3600000).toISOString();
+  var job = function (company, title, score, tier, status, extra) {
+    return Object.assign({ company: company, title: title, location: 'Toronto, ON', score: score, tier: tier, term: 'summer', status: status, statusDate: d(-2), firstSeen: t, posted: d(-1), url: 'https://example.com/job', lane: 'analyst', source: 'LinkedIn' }, extra || {});
+  };
+  var SEED = {
+    jobs: {
+      j1: job('Northwind Bank', 'Data Analyst Co-op', 82, 'package', 'ready', { deadline: d(6), folder: 'applications/Northwind Bank - Data Analyst' }),
+      j2: job('Maple Mutual', 'Risk Analytics Intern', 74, 'strong', 'new', { deadline: d(14) }),
+      j3: job('Cedar Analytics', 'Business Intelligence Intern', 63, 'maybe', 'new', { term: 'unknown' }),
+      j4: job('Harbourfront Capital', 'Investment Analyst Intern', 70, 'package', 'applied', { appliedDate: d(-10) })
+    },
+    people: {
+      p1: { name: 'Alex Morgan', company: 'Northwind Bank', title: 'Data Analyst', kind: 'alum', priority: 1, status: 'todo', statusDate: d(0), found: d(0), jobId: 'j1', url: 'https://example.com/alex', why: 'Same school, same role', note: 'Hi Alex, I study analytics and was glad to find a grad at Northwind. Would you have 15 minutes for a coffee chat?' },
+      p2: { name: 'Priya Shah', company: 'Maple Mutual', title: 'Campus Recruiter', kind: 'recruiter', priority: 2, status: 'requested', statusDate: d(-8), found: d(-8), url: 'https://example.com/priya', why: 'Hires interns' },
+      p3: { name: 'Jordan Lee', company: 'Harbourfront Capital', title: 'Investment Manager', kind: 'manager', priority: 1, status: 'replied', statusDate: d(-3), found: d(-12), url: 'https://example.com/jordan', why: 'Manages the intern team' }
+    },
+    events: {
+      e1: { company: 'Northwind Bank', title: 'Campus info session', type: 'info session', date: d(9), time: '5:30 PM', location: 'Online', url: 'https://example.com/event', registerBy: d(7), cost: 'Free', whyGo: 'Meet the analytics team', status: 'new', found: d(0), meet: [], employers: ['Northwind Bank'] }
+    },
+    favs: { p3: { at: d(-3), group: 'm1', lastContact: d(-3) } },
+    contacts: {}, market: {},
+    trends: { summer: { updated: d(0), headline: 'Sample: analyst postings are picking up.', employers: [{ name: 'Northwind Bank', summer: 6, other: 2 }, { name: 'Maple Mutual', summer: 4, other: 1 }], history: [], skillBase: 10, skills: [{ name: 'Excel', n: 8 }, { name: 'SQL', n: 6 }], seek: ['Apply to the role that closes first', 'Send 3 alumni notes'] } },
+    insights: { people: { headline: 'Who replied so far', updated: d(0), lines: ['Sample: alumni reply most.'] } }
+  };
+
+  
   var iso = function (t) { return new Date(t).toISOString().slice(0, 10); };
   var ago = function (d) { return iso(now - d * DAY); };
   var ahead = function (d) { return iso(now + d * DAY); };
   var hrs = function (h) { return new Date(now - h * 3600000).toISOString(); };
-  var KEY = 'coopTrackerDemo.v1';
-
-  // All companies are made up. Any resemblance to a real posting is a coincidence.
-  var SEED = {
+  var OLD = {
     jobs: {
       '1001': { company: 'Northwind Bank', title: 'Data Analyst Co-op, Summer 2027', location: 'Toronto, ON', score: 82, tier: 'strong', term: 'summer', lane: '3 analyst inside a bank', status: 'ready', folder: '/Users/you/Job Applications/Northwind Bank - Data Analyst Co-op', firstSeen: hrs(3), posted: ago(0), url: 'https://example.com/jobs/1001', recruiter: { name: 'Alex Morgan', confirmed: true } },
       '1002': { company: 'Harbourfront Capital', title: 'Investment Analyst Intern', location: 'Toronto, ON', score: 76, tier: 'strong', term: 'summer', lane: '1 deals and consulting', status: 'ready', folder: '/Users/you/Job Applications/Harbourfront Capital - Investment Analyst Intern', firstSeen: hrs(9), posted: ago(0), url: 'https://example.com/jobs/1002' },
@@ -55,35 +70,30 @@
       }
     }
   };
-
-  function overrides() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
-  function saveOverrides(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* private mode: changes last until reload */ } }
-  var ov = overrides(), listeners = [];
-
-  function data(path) {
-    var p = path.split('/'), base = (SEED[p[0]] || {})[p[1]];
-    if (!base) return null;
-    return Object.assign({}, base, ov[path] || {});
-  }
-  function emit() { listeners.forEach(function (f) { f(); }); }
-
-  window.demoDb = function () {
-    return Promise.resolve({
-      collection: function (name) {
-        return { onSnapshot: function (cb) {
-          var run = function () { cb({ docs: Object.keys(SEED[name] || {}).map(function (id) { return { id: id, data: function () { return data(name + '/' + id); } }; }) }); };
-          listeners.push(run); run();
-        } };
-      },
-      doc: function (path) {
-        return {
-          onSnapshot: function (cb) {
-            var run = function () { var d = data(path); cb({ exists: !!d, data: function () { return d; } }); };
-            listeners.push(run); run();
-          },
-          update: function (fields) { ov[path] = Object.assign(ov[path] || {}, fields); saveOverrides(ov); emit(); return Promise.resolve(); }
-        };
-      }
-    });
+  Object.keys(OLD).forEach(function (c) { SEED[c] = c === 'trends' || c === 'jobs' || c === 'events' ? OLD[c] : Object.assign({}, SEED[c], OLD[c]); });
+  SEED.contacts = { p3: { email: 'jordan@example.com', notes: 'Sample: coffee chat booked.', updated: d(-3) } };
+  SEED.market = { 'm1': { at: new Date(now - 7200000).toISOString(), date: d(0), task: 'scan', slot: 'am', headline: 'Sample: a quiet morning.', desc: 'Two new analyst roles, both made up.', scanned: 30, newJobs: 2, newSummer: 2, packages: 1 } };
+  var p0 = Object.keys(SEED.jobs)[0]; SEED.people.p1.jobId = p0;
+  var data;
+  try { data = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  data = data || SEED;
+  var subs = [];
+  var copy = function (o) { return o && JSON.parse(JSON.stringify(o)); };
+  function snapCol(c) { return { docs: Object.keys(data[c] || {}).map(function (id) { return { id: id, data: function () { return copy(data[c][id]); } }; }) }; }
+  function snapDoc(c, id) { var v = (data[c] || {})[id]; return { id: id, exists: !!v, data: function () { return copy(v); } }; }
+  function changed() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} subs.forEach(function (f) { f(); }); }
+  function sub(f) { subs.push(f); setTimeout(f, 0); return function () { subs.splice(subs.indexOf(f), 1); }; }
+  var db = {
+    collection: function (c) { return { onSnapshot: function (ok) { return sub(function () { ok(snapCol(c)); }); } }; },
+    doc: function (path) {
+      var p = path.split('/'), c = p[0], id = p[1];
+      return {
+        onSnapshot: function (ok) { return sub(function () { ok(snapDoc(c, id)); }); },
+        set: function (v) { (data[c] = data[c] || {})[id] = copy(v); changed(); return Promise.resolve(); },
+        update: function (v) { (data[c] = data[c] || {})[id] = Object.assign({}, data[c][id], copy(v)); changed(); return Promise.resolve(); },
+        delete: function () { if (data[c]) delete data[c][id]; changed(); return Promise.resolve(); }
+      };
+    }
   };
+  window.demoDb = function () { return Promise.resolve(db); };
 })();

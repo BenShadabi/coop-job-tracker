@@ -1,6 +1,6 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Co-op Job Tracker</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>My Job Tracker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap">
@@ -36,12 +36,13 @@ h2 { font-size: 1.1rem; }
 .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
 .sub { color: var(--ink3); font-size: 0.8rem; }
 .tabs { display: flex; gap: 4px; background: var(--sunken); padding: 4px; border-radius: 10px; width: fit-content; max-width: 100%; overflow-x: auto; }
-.tabs button { all: unset; cursor: pointer; padding: 7px 14px; border-radius: 7px; font-weight: 500; color: var(--ink2); white-space: nowrap; }
+.tabs button { all: unset; flex: 0 0 auto; min-width: 64px; text-align: center; font-size: 0.875rem; line-height: 1.4; cursor: pointer; padding: 7px 14px; border-radius: 7px; font-weight: 500; color: var(--ink2); white-space: nowrap; }
 .tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
 button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
 .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
 .stat b { display: block; font-size: 1.5rem; font-variant-numeric: tabular-nums; font-weight: 600; }
+button.stat { font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; }
 .stat span { color: var(--ink3); font-size: 0.75rem; text-transform: uppercase; letter-spacing: .06em; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .panel > header { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
@@ -61,12 +62,26 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .chip.bad { background: var(--bad-bg); color: var(--bad); border-color: transparent; }
 .chip.hot { background: var(--bad); color: var(--surface); border-color: transparent; font-weight: 600; }
 .score { font-variant-numeric: tabular-nums; font-weight: 600; }
+.flagline { margin-top: 6px; font-size: 0.8rem; line-height: 1.45; color: var(--warn); overflow-wrap: anywhere; }
+.chip { font-size: 0.7rem; line-height: 1.5; font-weight: 500; }
 .acts { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
 .acts label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; font-size: 0.8rem; color: var(--ink2); white-space: nowrap; }
 .acts { flex-wrap: nowrap; gap: 8px; }
 .sel { font: inherit; font-size: 0.8rem; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--sunken); color: var(--ink); cursor: pointer; max-width: 130px; }
 .mini { all: unset; cursor: pointer; font-size: 0.74rem; font-weight: 600; color: var(--accent); padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; }
 .mini:hover { background: var(--accent-soft); }
+.mini.star { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 30px; padding: 4px 10px; white-space: nowrap; }
+.mini.star[aria-pressed="true"] { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+.acts.pacts { flex-wrap: wrap; }
+.row.fvrow { grid-template-columns: minmax(0, 1fr); }
+.fvrow .acts { justify-content: flex-start; }
+.fv-fields { display: grid; gap: 4px; margin-top: 8px; max-width: 640px; }
+.fv-fields label { font-size: 0.74rem; font-weight: 600; color: var(--ink3); }
+.fv-in { font: inherit; font-size: 0.85rem; width: 100%; box-sizing: border-box; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--sunken); color: var(--ink); }
+textarea.fv-in { min-height: 76px; resize: vertical; }
+.fv-in.bad { border-color: var(--bad); }
+.fv-mail { display: flex; gap: 8px; align-items: center; }
+.fv-mail .mini { white-space: nowrap; }
 .filters { display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 18px; border-bottom: 1px solid var(--line); }
 .filters button { all: unset; cursor: pointer; padding: 5px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--sunken); color: var(--ink2); font-size: 0.8rem; font-weight: 500; }
 .filters button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
@@ -81,6 +96,36 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .bar .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink2); }
 .legend { display: flex; gap: 14px; padding: 0 18px 14px; font-size: 0.74rem; color: var(--ink2); }
 .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; }
+.mk { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; padding: 14px 18px 18px; }
+.mk-run { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--sunken); min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.mk-run.empty-run { color: var(--ink3); }
+.mk-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.mk-top h3 { margin: 0; font-family: var(--serif); font-size: 1.1rem; }
+.mk-top span { font-size: 0.74rem; color: var(--ink3); }
+.mk-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.mk-nums div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 4px; text-align: center; min-width: 0; }
+.mk-nums b { display: block; font-family: var(--serif); font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.mk-nums span { font-size: 0.66rem; color: var(--ink3); text-transform: uppercase; letter-spacing: .04em; }
+.mk-run p { margin: 0; color: var(--ink2); overflow-wrap: anywhere; }
+.mk-run p b { color: var(--ink); font-weight: 600; }
+.mk-hist { padding: 0 18px 16px; }
+.mk-hist details { border-top: 1px solid var(--line); padding: 8px 0; }
+.mk-hist summary { cursor: pointer; color: var(--ink2); font-size: 0.85rem; min-height: 32px; display: flex; align-items: center; }
+.mk-hist summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mk-hist .mk { padding: 8px 0 0; }
+.i-am { background: var(--accent); } .i-pm { background: var(--warn); }
+.actbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.actbar button { font: inherit; font-weight: 600; cursor: pointer; padding: 9px 14px; min-height: 40px; border-radius: 9px; border: 1px solid var(--line); background: var(--sunken); color: var(--ink); }
+.actbar button.go { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.actbar input { font: inherit; width: 64px; min-height: 40px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); text-align: center; }
+.actbar .sub { flex: 1 1 200px; }
+.actbar button:disabled { opacity: .55; cursor: default; }
+.ppf { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+.ppf div { background: var(--sunken); border-radius: 8px; padding: 6px 4px; text-align: center; min-width: 0; }
+.ppf b { display: block; font-family: var(--serif); font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.ppf span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.64rem; color: var(--ink3); text-transform: uppercase; letter-spacing: .03em; }
+.pp-why { color: var(--ink2); margin-top: 4px; overflow-wrap: anywhere; }
+.pp-note { margin-top: 6px; padding: 8px 10px; border-left: 3px solid var(--accent); background: var(--sunken); border-radius: 6px; color: var(--ink2); font-size: 0.85rem; overflow-wrap: anywhere; }
 .seek { margin: 0; padding: 14px 18px 18px 36px; display: flex; flex-direction: column; gap: 8px; }
 .note { padding: 14px 18px; color: var(--ink2); max-width: 70ch; }
 .meet { margin-top: 6px; font-size: 0.8rem; color: var(--ink2); overflow-wrap: anywhere; display: flex; flex-direction: column; gap: 2px; }
@@ -149,25 +194,28 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 @keyframes up { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
-</head><body>
+
 <div class="wrap">
   <div class="top">
     <div>
-      <h1 id="app-title">Co-op Job Tracker</h1>
+      <h1>My Job Tracker</h1>
       <div class="sub" id="sub">loading</div>
     </div>
     <div class="tabs" role="tablist">
       <button role="tab" id="t-hot" aria-selected="true" data-tab="hot" title="Hottest (Option+1, Alt+1 on Windows)" aria-keyshortcuts="Alt+1">Hottest</button>
-      <button role="tab" id="t-jobs" aria-selected="false" data-tab="jobs" title="Jobs (Option+2, Alt+2 on Windows)" aria-keyshortcuts="Alt+2">Jobs</button>
-      <button role="tab" id="t-events" aria-selected="false" data-tab="events" title="Events (Option+3, Alt+3 on Windows)" aria-keyshortcuts="Alt+3">Events</button>
-      <button role="tab" id="t-timeline" aria-selected="false" data-tab="timeline" title="Timeline (Option+4, Alt+4 on Windows)" aria-keyshortcuts="Alt+4">Timeline</button>
-      <button role="tab" id="t-trends" aria-selected="false" data-tab="trends" title="Trends (Option+5, Alt+5 on Windows)" aria-keyshortcuts="Alt+5">Trends</button>
+      <button role="tab" id="t-ready" aria-selected="false" data-tab="ready" title="Ready packages (Option+2, Alt+2 on Windows)" aria-keyshortcuts="Alt+2">Ready</button>
+      <button role="tab" id="t-jobs" aria-selected="false" data-tab="jobs" title="Jobs (Option+3, Alt+3 on Windows)" aria-keyshortcuts="Alt+3">Jobs</button>
+      <button role="tab" id="t-events" aria-selected="false" data-tab="events" title="Events (Option+4, Alt+4 on Windows)" aria-keyshortcuts="Alt+4">Events</button>
+      <button role="tab" id="t-timeline" aria-selected="false" data-tab="timeline" title="Timeline (Option+5, Alt+5 on Windows)" aria-keyshortcuts="Alt+5">Timeline</button>
+      <button role="tab" id="t-trends" aria-selected="false" data-tab="trends" title="Trends (Option+6, Alt+6 on Windows)" aria-keyshortcuts="Alt+6">Trends</button>
+      <button role="tab" id="t-people" aria-selected="false" data-tab="people" title="People (Option+7, Alt+7 on Windows)" aria-keyshortcuts="Alt+7">People</button>
+      <button role="tab" id="t-fav" aria-selected="false" data-tab="fav" title="Favorites (Option+8, Alt+8 on Windows)" aria-keyshortcuts="Alt+8">Favorites</button>
     </div>
   </div>
 
   <div class="searchbar">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input id="gq" type="search" placeholder="Search company, role or status" aria-label="Search all postings" autocomplete="off">
+    <input id="gq" type="search" placeholder="Search jobs and people" aria-label="Search jobs and people" autocomplete="off">
     <kbd id="gq-k">/</kbd>
   </div>
 
@@ -182,10 +230,25 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 
   <div class="stats" id="stats"></div>
 
+  <div id="view-search" class="wrap" hidden style="gap:20px">
+    <section class="panel">
+      <header><h2>Search results</h2><span class="sub" id="sr-sub"></span></header>
+      <div id="sr-list"></div>
+    </section>
+  </div>
+
   <div id="view-hot" class="wrap" style="gap:20px">
     <section class="panel">
       <header><h2>Hottest</h2><span class="sub" id="hot-sub"></span></header>
       <div id="hot"></div>
+    </section>
+  </div>
+
+  <div id="view-ready" class="wrap" hidden style="gap:20px">
+    <section class="panel">
+      <header><h2>Ready to send</h2><span class="sub" id="rd-sub"></span></header>
+      <div class="note">Go top to bottom. For each job: press Copy folder path, then in Finder press Cmd+Shift+G and paste. Upload the resume and cover letter from that folder on the posting (the arrow link), then set the job to Applied. It leaves this list.</div>
+      <div id="rd-list"></div>
     </section>
   </div>
 
@@ -194,14 +257,14 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
       <header><h2>Apply next</h2><span class="sub" id="next-sub"></span></header>
       <div id="next"></div>
     </section>
-    <section class="panel" id="fu-panel" hidden>
-      <header><h2>Follow up</h2><span class="sub">Applied 7 or more days ago</span></header>
-      <div id="fu"></div>
-    </section>
     <section class="panel">
       <header><h2>All postings</h2><span class="sub" id="count"></span></header>
       <div class="filters" id="filters"></div>
       <div id="list"></div>
+    </section>
+    <section class="panel" id="fu-panel" hidden>
+      <header><h2>Follow up</h2><span class="sub">Applied 7 or more days ago</span></header>
+      <div id="fu"></div>
     </section>
   </div>
 
@@ -217,20 +280,44 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
     <section class="panel"><header><h2>Your timeline</h2><span class="sub" id="tl-sub"></span></header><div class="tl" id="tl"></div></section>
   </div>
 
+  <div id="view-people" class="wrap" hidden style="gap:20px">
+    <section class="panel">
+      <header><h2>People to reach</h2><span class="sub" id="pp-sub"></span></header>
+      <div class="ppf" id="pp-funnel"></div>
+      <div class="note" id="pp-insight" hidden></div>
+      <div class="filters" id="pp-filters"></div>
+      <div id="pp-list"></div>
+    </section>
+  </div>
+
+  <div id="view-fav" class="wrap" hidden style="gap:20px">
+    <section class="panel">
+      <header><h2>Favorite people</h2><span class="sub" id="fv-sub"></span></header>
+      <div class="filters" id="fv-filters"></div>
+      <div id="fv-list"></div>
+    </section>
+  </div>
+
   <div id="view-trends" class="wrap" hidden style="gap:20px">
+    <section class="panel"><header><h2>Market: morning and afternoon runs</h2><span class="sub" id="mk-sub"></span></header>
+      <div class="mk" id="mk-today"></div>
+      <div class="mk-hist" id="mk-hist"></div></section>
+    <section class="panel"><header><h2>New postings found, last 7 days</h2><span class="sub">Counted from the tracker</span></header>
+      <div class="bars" id="mk-days"></div>
+      <div class="legend"><span><i class="i-am"></i>Morning runs</span><span><i class="i-pm"></i>Afternoon runs</span></div></section>
     <div class="grid2">
       <section class="panel"><header><h2>Applications per week</h2><span class="sub" id="wk-sub"></span></header><div class="cols" id="wk"></div></section>
       <section class="panel"><header><h2>Your funnel</h2></header><div class="bars" id="funnel"></div></section>
     </div>
-    <div class="panel"><header><h2>What to look for</h2><span class="sub" id="tr-upd"></span></header>
+    <div class="panel"><header><h2>What to look for this week</h2><span class="sub" id="tr-upd"></span></header>
       <div class="note" id="tr-head"></div><ol class="seek" id="tr-seek"></ol></div>
     <div class="grid2">
       <section class="panel"><header><h2>Who hires in which term</h2></header>
         <div class="bars" id="tr-emp"></div>
         <div class="legend"><span><i class="i-sum"></i>Summer</span><span><i class="i-win"></i>Winter / other</span></div></section>
-      <section class="panel"><header><h2>Posted for this term before</h2><span class="sub">Your school co-op office list (optional)</span></header>
+      <section class="panel"><header><h2>Posted for the May term before</h2><span class="sub">Co-op office list</span></header>
         <div class="bars" id="tr-hist"></div>
-        <div class="legend"><span><i class="i-sum"></i>Last year</span><span><i class="i-win"></i>Year before</span></div></section>
+        <div class="legend"><span><i class="i-sum"></i>Spring 2026</span><span><i class="i-win"></i>Spring 2025</span></div></section>
       <section class="panel"><header><h2>Skills in postings</h2><span class="sub" id="tr-skn"></span></header>
         <div class="bars" id="tr-skills"></div></section>
     </div>
@@ -238,15 +325,14 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
+<script src="config.js"></script>
 <script src="demo-db.js"></script>
+<script>window.KIT = window.KIT || { name: 'Me', region: 'My city', term: 'Target term', dates: 'set in config.js' };</script>
 <script>
 (function () {
   'use strict';
-  // Edit these three lines for your own search.
-  var CONFIG = { place: 'Your city', term: 'Summer 2027 co-op', termChip: 'Summer 2027' };
-  var qs = new URLSearchParams(location.search);
   var STATUS_LABEL = { new: 'New', ready: 'Package ready', applied: 'Applied', interview: 'Interview', offer: 'Offer', rejected: 'Rejected', unavailable: 'Not available', hidden: 'Hide' };
-  var events = {}, evFilter = 'open';
+  var events = {}, evFilter = 'open', curTab = 'hot', insight = null;
   var jobs = {}, trends = null, db = null, filter = 'todo', q = '';
   var seen = {}, pend = {}, rowN = 0, flashId = null, prevStats = [], seenTimer = null;
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -278,7 +364,8 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
   try { goal = parseInt(localStorage.getItem('summerGoal'), 10) || 10; } catch (_) { goal = 10; }
 
   function showTab(name) {
-    ['hot', 'jobs', 'events', 'timeline', 'trends'].forEach(function (k) { $('view-' + k).hidden = k !== name; $('t-' + k).setAttribute('aria-selected', k === name); });
+    curTab = name; $('view-search').hidden = true;
+    ['hot', 'ready', 'jobs', 'events', 'timeline', 'trends', 'people', 'fav'].forEach(function (k) { $('view-' + k).hidden = k !== name; $('t-' + k).setAttribute('aria-selected', k === name); });
   }
   var toastTimer = null;
   function toast(msg) {
@@ -378,21 +465,47 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
     $('hot').innerHTML = rows.length ? rows.map(function (j) { return rowHtml(j, true); }).join('') : '<div class="empty">Nothing new in the last 3 days. Each scan puts fresh postings here first.</div>';
   }
 
+  // The person to contact for a job: People tab entries for this job (hiring manager first), else the job's recruiter field.
+  function contactHtml(j) {
+    var rank = { manager: 0, recruiter: 1 }, ok = function (u) { return /^https:\/\//.test(u || ''); };
+    var pool = people || {}, ps = Object.keys(pool).map(function (k) { return pool[k]; })
+      .filter(function (x) { return x.jobId === j.id && ok(x.url) && x.status !== 'skip'; })
+      .sort(function (a, b) { return (a.kind in rank ? rank[a.kind] : 2) - (b.kind in rank ? rank[b.kind] : 2); }), p = ps[0];
+    if (ps.length > 1) return ps.slice(0, 3).map(function (x) { return '<div class="pp-why"><b>' + esc(KIND[x.kind] || 'Contact') + ':</b> ' + esc([x.name, x.title].filter(Boolean).join(', ')) + ' <span class="chip">' + esc((PST.filter(function (o) { return o[0] === (x.status || 'todo'); })[0] || ['', ''])[1]) + '</span> <a class="mini" href="' + esc(x.url) + '" target="_blank" rel="noopener">LinkedIn ↗</a>' + (x.note ? ' <button class="mini" data-ppcopy="' + esc(x.id) + '">Copy note</button>' : '') + '</div>'; }).join('');
+    var r = j.recruiter || {}, c = p ? { name: p.name, title: p.title, url: p.url, lab: KIND[p.kind] || 'Contact', note: p.note ? p.id : '' }
+      : ok(r.url) ? { name: r.name, title: r.title, url: r.url, lab: r.confirmed ? 'Hiring team' : 'Possible contact', note: '' } : null;
+    if (!c) return '<div class="pp-why">No hiring manager found yet. The next run looks for one.</div>';
+    return '<div class="pp-why"><b>' + esc(c.lab) + ':</b> ' + esc([c.name, c.title].filter(Boolean).join(', ')) +
+      ' <a class="mini" href="' + esc(c.url) + '" target="_blank" rel="noopener">LinkedIn ↗</a>' +
+      (c.note ? ' <button class="mini" data-ppcopy="' + esc(c.note) + '">Copy note</button>' : '') + '</div>';
+  }
+  // Ready: open postings with a built package, closing soonest first, then best match.
+  function renderReady(all) {
+    var rows = all.filter(function (j) { return isTodo(j) && (j.status === 'ready' || j.folder); }).sort(function (a, b) {
+      var ad = a.deadline ? daysTo(a.deadline) : 999, bd = b.deadline ? daysTo(b.deadline) : 999;
+      if (ad !== bd) return ad - bd;
+      return (b.score | 0) - (a.score | 0);
+    });
+    $('t-ready').textContent = 'Ready' + (rows.length ? ' ' + rows.length : '');
+    $('rd-sub').textContent = rows.length ? rows.length + ' to send · closing soonest first' : '';
+    $('rd-list').innerHTML = rows.length ? rows.map(function (j) { return rowHtml(j, true, contactHtml(j)); }).join('') : '<div class="empty">No packages ready yet. The scheduled runs keep up to 20 ready, so new ones show up here after the next run.</div>';
+  }
+
   function chips(j) {
     var c = [];
     if (isHot(j)) c.push('<span class="chip hot">' + esc(ageLabel(j)) + '</span>');
     if (isTodo(j) && !j.folder && j.status !== 'ready' && j.term === 'summer' && (j.score | 0) >= 40) c.push('<span class="chip warn">Package pending</span>');
     if (j.source && j.source !== 'LinkedIn') c.push('<span class="chip">' + esc(j.source) + '</span>');
-    if (j.term) c.push('<span class="chip ' + (j.term === 'summer' ? 'good' : 'warn') + '">' + (j.term === 'summer' ? CONFIG.termChip : 'Check term') + '</span>');
+    if (j.deadline) { var d = daysTo(j.deadline); c.push('<span class="chip ' + (d < 0 ? '' : d <= 7 ? 'bad' : d <= 14 ? 'warn' : '') + '">' + (d < 0 ? 'Closed ' : 'Closes ') + esc(j.deadline) + '</span>'); }
+    if (j.term) c.push('<span class="chip ' + (j.term === 'summer' ? 'good' : 'warn') + '">' + (j.term === 'summer' ? window.KIT.term : 'Check term') + '</span>');
     if (j.lane) c.push('<span class="chip">' + esc(j.lane) + '</span>');
     if (j.location) c.push('<span class="chip">' + esc(j.location) + '</span>');
-    if (j.deadline) { var d = daysTo(j.deadline); c.push('<span class="chip ' + (d < 0 ? '' : d <= 7 ? 'bad' : d <= 14 ? 'warn' : '') + '">' + (d < 0 ? 'Closed ' : 'Closes ') + esc(j.deadline) + '</span>'); }
     if (j.recruiter && j.recruiter.name) c.push('<span class="chip ' + (j.recruiter.confirmed ? 'good' : '') + '">' + (j.recruiter.confirmed ? 'Recruiter ' : 'Possible recruiter ') + esc(j.recruiter.name) + '</span>');
+    if (isTodo(j) && (j.status === 'ready' || j.folder)) { var pc = Object.keys(people || {}).filter(function (k) { var x = people[k]; return x.jobId === j.id && x.status !== 'skip'; }).length; c.push('<span class="chip ' + (pc >= 3 ? 'good' : pc ? 'warn' : 'bad') + '">' + pc + ' of 3 people</span>'); }
     if (j.status === 'ready') c.push('<span class="chip good">Package ready</span>');
-    if (j.flags) c.push('<span class="chip warn">' + esc(j.flags) + '</span>');
     return c.join('');
   }
-  function rowHtml(j, withActs) {
+  function rowHtml(j, withActs, extra) {
     var s = eff(j), link = /^https:\/\//.test(j.url || '') ? ' <a href="' + esc(j.url) + '" target="_blank" rel="noopener" aria-label="Open posting">↗</a>' : '';
     var acts = '';
     if (withActs) {
@@ -409,15 +522,15 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
     if (!seen[j.id]) pend[j.id] = 1;
     rowN++;
     return '<div class="row s-' + s + anim + '" style="animation-delay:' + (anim === ' enter' ? Math.min(rowN, 8) * 30 : 0) + 'ms"><div><div class="co">' + esc(j.company) + link + (j.score ? ' <span class="score">· ' + (j.score | 0) + '%</span>' : '') + '</div>' +
-      '<div class="role">' + esc(j.title) + '</div><div class="meta">' + chips(j) + '</div></div>' + acts + '</div>';
+      '<div class="role">' + esc(j.title) + '</div><div class="meta">' + chips(j) + '</div>' + (j.flags ? '<div class="flagline">' + esc(j.flags) + '</div>' : '') + (extra || '') + '</div>' + acts + '</div>';
   }
 
   function render() {
     var all = list(), c = { todo: 0, ready: 0, applied: 0, rejected: 0, unavailable: 0, interview: 0 };
     all.forEach(function (j) { var s = eff(j); if (isTodo(j)) c.todo++; if (s === 'ready') c.ready++; if (s === 'applied') c.applied++; if (s === 'rejected') c.rejected++; if (s === 'unavailable') c.unavailable++; if (s === 'hidden') c.hidden = (c.hidden || 0) + 1; if (s === 'interview' || s === 'offer') c.interview++; });
-    $('sub').textContent = CONFIG.place + ' · ' + CONFIG.term + ' · ' + all.length + ' postings';
-    $('stats').innerHTML = [['To apply', c.todo], ['Packages ready', c.ready], ['Applied', c.applied], ['Interviews', c.interview], ['Rejected', c.rejected], ['Not available', c.unavailable]]
-      .map(function (x) { return '<div class="stat"><b>' + x[1] + '</b><span>' + x[0] + '</span></div>'; }).join('');
+    $('sub').textContent = window.KIT.region + ' · ' + window.KIT.dates + ' · ' + all.length + ' postings';
+    $('stats').innerHTML = [['To apply', c.todo, 'todo'], ['Packages ready', c.ready, 'ready'], ['Applied', c.applied, 'applied'], ['Interviews', c.interview, 'interview'], ['Rejected', c.rejected, 'rejected'], ['Not available', c.unavailable, 'unavailable']]
+      .map(function (x) { return '<button class="stat" data-stat="' + x[2] + '" title="Show ' + x[0].toLowerCase() + '"><b>' + x[1] + '</b><span>' + x[0] + '</span></button>'; }).join('');
     [].forEach.call($('stats').querySelectorAll('b'), function (el, i) {
       var to = parseInt(el.textContent, 10); tween(el, prevStats[i] == null ? 0 : prevStats[i], to); prevStats[i] = to;
     });
@@ -446,7 +559,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
     var rows = all.filter(function (j) {
       var s = eff(j);
       if (needle) {
-        var hay = [j.company, j.title, j.location, STATUS_LABEL[s] || s, j.recruiter && j.recruiter.name, j.flags, j.term === 'summer' ? 'summer 2027' : ''].join(' ').toLowerCase();
+        var hay = [j.company, j.title, j.location, STATUS_LABEL[s] || s, j.recruiter && j.recruiter.name, j.flags, j.term === 'summer' ? window.KIT.term.toLowerCase() : ''].join(' ').toLowerCase();
         return needle.split(/\s+/).every(function (w) { return hay.indexOf(w) > -1; });
       }
       if (filter === 'all' && s === 'hidden') return false;
@@ -458,7 +571,9 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
     renderTrends(all);
     renderEvents();
     renderHot(all);
+    renderReady(all);
     renderGoal(all); renderTimeline(all); renderActivity(all);
+    if (q.trim()) renderSearch();
     rowN = 0;
     // Rows count as "seen" once their entrance has had time to play, so later re-renders do not replay it.
     clearTimeout(seenTimer);
@@ -468,10 +583,292 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
   function bars(rows, max, fmt) {
     return rows.map(function (r) { return '<div class="bar"><span class="l" title="' + esc(r.l) + '">' + esc(r.l) + '</span><div class="track">' + r.parts.map(function (p) { return p.n ? '<i class="' + p.c + '" style="width:' + Math.round(p.n / max * 100) + '%"></i>' : ''; }).join('') + '</div><span class="v">' + fmt(r) + '</span></div>'; }).join('');
   }
+
+  // People: an outreach pipeline. The morning scan adds people/<id>; the user moves each one along.
+  var people = {}, ppFilter = 'hot';
+  var PST = [['todo', 'To reach'], ['requested', 'Requested'], ['connected', 'Connected'], ['replied', 'Replied'], ['chat', 'Chat booked'], ['skip', 'Skip']];
+  var KIND = { recruiter: 'Recruiter', manager: 'Hiring manager', alum: 'Alum', analyst: 'Analyst', officer: 'Co-op office', other: 'Contact' };
+  function ppDue(p) {
+    var since = p.statusDate ? -daysTo(p.statusDate) : 0;
+    if (p.status === 'requested' && since >= 7) return 'Nudge or move on';
+    if ((p.status === 'connected') && since >= 3) return 'Send a short hello';
+    if (p.status === 'replied' && since >= 2) return 'Reply or ask for a chat';
+    return '';
+  }
+  // Favorites live in their own collection (favs/<person id>), so a scan that rewrites a person never drops the star.
+  var favs = {};
+  function starBtn(p) {
+    var on = !!favs[p.id];
+    return '<button class="mini star" data-fav="' + esc(p.id) + '" aria-pressed="' + on + '" aria-label="Favorite ' + esc(p.name) + '">' + (on ? '★' : '☆') + ' Favorite</button>';
+  }
+  function emailsOf(p) {
+    var seen = {};
+    return ([p.email, p.reply, p.next, p.why].filter(Boolean).join(' ').match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+/g) || [])
+      .filter(function (m) { var k = m.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; });
+  }
+  // Check-in groups: each favorite sits in one, and the group sets how often a hello is due.
+  var GROUPS = [['m1', 'Close · monthly', 30], ['m2', 'Warm · every 2 months', 60], ['m3', 'Light · every 3 months', 90]];
+  var contacts = {}, fvFilter = 'all', fvDraft = {}, fvDirty = false, fvHold = false, fvTimer = {}, fvQueue = {};
+  var MAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function fvGroup(id) { var g = (favs[id] || {}).group; return GROUPS.filter(function (x) { return x[0] === g; })[0] || GROUPS[1]; }
+  function fvNext(p) {
+    var f = favs[p.id] || {}, base = f.lastContact || '';
+    if (p.statusDate && ['connected', 'replied', 'chat'].indexOf(p.status) > -1 && p.statusDate > base) base = p.statusDate;
+    return addDays(base || f.at || today(), fvGroup(p.id)[2]);
+  }
+  function fvDue(p) { return daysTo(fvNext(p)) <= 0; }
+  function firstName(p) { var n = String(p.name || ''), m = n.match(/\(([^)]+)\)/); return m ? m[1] : n.split(',')[0].trim().split(' ')[0]; }
+  function helloText(p, holiday) {
+    return 'Hi ' + firstName(p) + (holiday ? ', happy holidays! I hope you get a good break and a great start to the new year.' : ', I hope you\'re doing well. How have things been on your side lately? No rush to reply.') + '\n\nThanks, ' + window.KIT.name;
+  }
+  function fvWrite(path, data) {
+    fvQueue[path] = (fvQueue[path] || Promise.resolve()).then(function () { return db.doc(path).set(data); })
+      .catch(function () { toast('Could not save. Copy your text and reload.'); });
+  }
+  function saveContact(id) {
+    var em = document.querySelector('[data-fvemail="' + id + '"]'), nt = document.querySelector('[data-fvnotes="' + id + '"]');
+    if (!db || !em || !nt) return;
+    var cur = contacts[id] || {}, email = em.value.trim(), notes = nt.value;
+    if (email && !MAIL_OK.test(email)) { fvDraft[id] = email; em.classList.add('bad'); toast('That email does not look right, so it is not saved.'); email = cur.email || ''; }
+    else { delete fvDraft[id]; em.classList.remove('bad'); }
+    if (email === (cur.email || '') && notes === (cur.notes || '')) return;
+    contacts[id] = { email: email, notes: notes, updated: today() };
+    fvWrite('contacts/' + id, contacts[id]);
+  }
+  function saveFav(id) { fvHold = false; fvWrite('favs/' + id, Object.assign({}, favs[id])); renderPeople(); if (q.trim()) renderSearch(); }
+  function renderFav() {
+    var all = Object.keys(favs).map(function (k) { return people[k]; }).filter(Boolean);
+    var due = all.filter(fvDue).length;
+    $('t-fav').textContent = 'Favorites' + (all.length ? ' ' + all.length : '') + (due ? ' · ' + due + ' due' : '');
+    $('fv-sub').textContent = all.length ? (due ? due + ' due for a hello' : 'Nobody due right now') : '';
+    var tabs = [['all', 'All', all.length], ['due', 'Due now', due]].concat(GROUPS.map(function (g) { return [g[0], g[1], all.filter(function (p) { return fvGroup(p.id)[0] === g[0]; }).length]; }));
+    $('fv-filters').innerHTML = tabs.map(function (x) { return '<button aria-pressed="' + (fvFilter === x[0]) + '" data-fvf="' + x[0] + '">' + x[1] + ' ' + x[2] + '</button>'; }).join('');
+    // Never rebuild the list while the user is typing in it, or between pressing and releasing a button in it.
+    var act = document.activeElement;
+    if (fvHold || (act && $('fv-list').contains(act) && /^(INPUT|TEXTAREA|SELECT)$/.test(act.tagName))) { fvDirty = true; return; }
+    fvDirty = false;
+    var rows = all.filter(function (p) { return fvFilter === 'all' || (fvFilter === 'due' ? fvDue(p) : fvGroup(p.id)[0] === fvFilter); })
+      .sort(function (a, b) { var x = fvNext(a), y = fvNext(b); return x < y ? -1 : x > y ? 1 : String(a.name || '').localeCompare(String(b.name || '')); });
+    $('fv-list').innerHTML = rows.length ? rows.map(function (p) {
+      var s = p.status || 'todo', link = /^https:\/\//.test(p.url || '') ? ' <a href="' + esc(p.url) + '" target="_blank" rel="noopener" aria-label="Open LinkedIn profile">LinkedIn ↗</a>' : '';
+      var info = contacts[p.id] || {}, g = fvGroup(p.id)[0], last = (favs[p.id] || {}).lastContact;
+      var c = '<span class="chip">' + esc(KIND[p.kind] || KIND.other) + '</span>';
+      c += fvDue(p) ? '<span class="chip warn">Due now</span>' : '<span class="chip">Next hello ' + esc(shortDate(fvNext(p))) + '</span>';
+      if (last) c += '<span class="chip good">Contacted ' + esc(shortDate(last)) + '</span>';
+      var found = info.email ? '' : emailsOf(p).map(function (m) { return '<div class="pp-why"><b>Email in notes:</b> ' + esc(m) + ' <button class="mini" data-fvmail="' + esc(m) + '">Copy email</button></div>'; }).join('');
+      var draft = fvDraft[p.id];
+      var fields = '<div class="fv-fields"><label for="fve-' + esc(p.id) + '">Email</label><div class="fv-mail"><input class="fv-in' + (draft ? ' bad' : '') + '" type="email" id="fve-' + esc(p.id) + '" data-fvemail="' + esc(p.id) + '" value="' + esc(draft || info.email || '') + '" placeholder="Add email" autocomplete="off">' +
+        (info.email ? '<button class="mini" data-fvmail="' + esc(info.email) + '">Copy email</button>' : '') + '</div>' +
+        '<label for="fvn-' + esc(p.id) + '">My notes</label><textarea class="fv-in" id="fvn-' + esc(p.id) + '" data-fvnotes="' + esc(p.id) + '" placeholder="What you learned, things to remember">' + esc(info.notes || '') + '</textarea></div>';
+      var learned = p.reply || p.why;
+      var sel = '<select class="sel" data-ppsel="' + esc(p.id) + '" aria-label="Status for ' + esc(p.name) + '">' + PST.map(function (o) { return '<option value="' + o[0] + '"' + (s === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>';
+      var gsel = '<select class="sel" style="max-width:200px" data-fvgrp="' + esc(p.id) + '" aria-label="Group for ' + esc(p.name) + '">' + GROUPS.map(function (o) { return '<option value="' + o[0] + '"' + (g === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>';
+      return '<div class="row fvrow"><div><div class="co">' + esc(p.name) + link + '</div><div class="role">' + esc([p.title, p.company].filter(Boolean).join(' · ')) + '</div><div class="meta">' + c + '</div>' + found + fields +
+        (learned ? '<div class="pp-why"><b>' + (p.reply ? 'What we learned:' : 'About:') + '</b> ' + esc(learned) + '</div>' : '') +
+        (p.next ? '<div class="pp-why"><b>Next:</b> ' + esc(p.next) + '</div>' : '') + '</div>' +
+        '<div class="acts pacts">' + starBtn(p) + sel + gsel + '<button class="mini" data-fvhello="' + esc(p.id) + '">Copy hello</button><button class="mini" data-fvholiday="' + esc(p.id) + '">Copy holiday note</button><button class="mini" data-fvdone="' + esc(p.id) + '">Contacted today</button></div></div>';
+    }).join('') : '<div class="empty">' + (all.length ? 'Nobody in this view.' : 'No favorites yet. Tap ☆ Favorite beside anyone on the People tab.') + '</div>';
+  }
+  document.addEventListener('focusout', function (e) {
+    var d = e.target.dataset || {}, id = d.fvemail || d.fvnotes; if (!id) { if (e.target.tagName === 'SELECT' && fvDirty) setTimeout(renderFav, 0); return; }
+    clearTimeout(fvTimer[id]); saveContact(id); setTimeout(renderFav, 0);
+  });
+  document.addEventListener('input', function (e) {
+    var id = (e.target.dataset || {}).fvnotes; if (!id) return;
+    clearTimeout(fvTimer[id]); fvTimer[id] = setTimeout(function () { saveContact(id); }, 1500);
+  });
+  document.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('#fv-list button')) fvHold = true; }, true);
+  ['pointerup', 'pointercancel'].forEach(function (n) {
+    document.addEventListener(n, function () { if (fvHold) setTimeout(function () { fvHold = false; if (fvDirty) renderFav(); }, 0); }, true);
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.tagName === 'SELECT' && e.target.closest('#fv-list')) e.target.blur();
+    var id = (e.target.dataset || {}).fvgrp; if (!id || !favs[id] || !db) return;
+    undoFavFor(id, 'the group change'); favs[id].group = e.target.value; saveFav(id);
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.fvf) { fvFilter = b.dataset.fvf; fvHold = false; renderFav(); }
+    var done = b.dataset.fvdone;
+    if (done && favs[done] && people[done] && db) { undoFavFor(done, 'Contacted today'); favs[done].lastContact = today(); toast('Saved. Next hello ' + shortDate(fvNext(people[done])) + '. Command Z undoes it.'); saveFav(done); }
+    var hid = b.dataset.fvhello || b.dataset.fvholiday;
+    if (hid && people[hid]) {
+      var txt = helloText(people[hid], !!b.dataset.fvholiday), label = b.textContent;
+      var show = function () { var n = document.createElement('div'); n.className = 'pp-note'; n.textContent = txt; b.parentNode.parentNode.appendChild(n); toast('Select the message and copy it.'); };
+      try { navigator.clipboard.writeText(txt).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = label; }, 1500); }, show); } catch (_) { show(); }
+    }
+  });
+  // Command Z (Ctrl Z on Windows) undoes star, group, "Contacted today" and people, job and event status changes made since the page opened.
+  var undoStack = [];
+  function pushUndo(label, fn) { undoStack.push({ label: label, fn: fn }); if (undoStack.length > 50) undoStack.shift(); }
+  function nameOf(id) { return (people[id] || {}).name || 'that person'; }
+  function repaint() { fvHold = false; renderPeople(); if (q.trim()) renderSearch(); }
+  function putFav(id, data) {
+    if (data) favs[id] = Object.assign({}, data); else delete favs[id];
+    var path = 'favs/' + id;
+    fvQueue[path] = (fvQueue[path] || Promise.resolve()).then(function () { return data ? db.doc(path).set(Object.assign({}, data)) : db.doc(path).delete(); })
+      .catch(function () { toast('Could not save that undo. Reload and try again.'); });
+    repaint();
+  }
+  function undoFavFor(id, what) { var was = favs[id] ? Object.assign({}, favs[id]) : null; pushUndo(what + ' for ' + nameOf(id), function () { putFav(id, was); }); }
+  function undoStatusFor(id) {
+    var p = people[id], was = { status: p.status || 'todo', statusDate: p.statusDate || '' };
+    pushUndo('status for ' + nameOf(id), function () {
+      if (!people[id]) return;
+      Object.assign(people[id], was); repaint();
+      db.doc('people/' + id).update(was).catch(function () { toast('Could not save that undo. Reload and try again.'); });
+    });
+  }
+  window.addEventListener('keydown', function (e) {
+    if (!(e.metaKey || e.ctrlKey) || e.shiftKey || e.altKey) return;
+    if (e.code !== 'KeyZ' && String(e.key).toLowerCase() !== 'z') return;
+    var a = document.activeElement;
+    if (a && /^(INPUT|TEXTAREA)$/.test(a.tagName)) return; // inside a text box the browser undoes the typing
+    e.preventDefault();
+    if (a && a.tagName === 'SELECT') a.blur();
+    var u = db && undoStack.pop();
+    if (!u) { toast('Nothing to undo.'); return; }
+    u.fn(); toast('Undone: ' + u.label + '.');
+  }, true);
+  function queuedUpdate(path, data, onFail) {
+    fvQueue[path] = (fvQueue[path] || Promise.resolve()).then(function () { return db.doc(path).update(data); }).catch(onFail);
+  }
+  function saveFailed() { $('sub').textContent = 'Could not save that change. Reload and try again.'; }
+  function undoJobFor(id) {
+    var j = jobs[id], was = { status: j.status || 'new', statusDate: j.statusDate || '', appliedDate: j.appliedDate || '' };
+    pushUndo('status for ' + j.company, function () {
+      if (!jobs[id]) return;
+      Object.assign(jobs[id], was); render(); if (q.trim()) renderSearch();
+      queuedUpdate('jobs/' + id, was, saveFailed);
+    });
+  }
+  function undoEventFor(id) {
+    var ev = events[id], was = { status: ev.status || 'new' };
+    pushUndo('event status for ' + ev.company, function () {
+      if (!events[id]) return;
+      Object.assign(events[id], was); renderEvents();
+      queuedUpdate('events/' + id, was, saveFailed);
+    });
+  }
+  function toggleFav(id) {
+    if (!db || !people[id]) { toast('Saved data is not available in this view.'); return; }
+    var had = favs[id];
+    undoFavFor(id, had ? 'removing the star' : 'adding the star');
+    if (had) delete favs[id]; else favs[id] = { at: today(), group: 'm2' };
+    renderPeople(); if (q.trim()) renderSearch();
+    var path = 'favs/' + id;
+    fvQueue[path] = (fvQueue[path] || Promise.resolve()).then(function () { return had ? db.doc(path).delete() : db.doc(path).set({ at: today(), group: 'm2' }); }).catch(function () {
+      if (had) favs[id] = had; else delete favs[id];
+      renderPeople(); if (q.trim()) renderSearch(); toast('Could not save that favorite. Reload and try again.');
+    });
+  }
+  function renderPeople() {
+    renderFav();
+    var all = Object.keys(people).map(function (k) { return people[k]; });
+    var st = function (s) { return all.filter(function (p) { return (p.status || 'todo') === s; }).length; };
+    $('pp-funnel').innerHTML = [['To reach', st('todo')], ['Asked', st('requested')], ['Linked', st('connected')], ['Replied', st('replied')], ['Chats', st('chat')]]
+      .map(function (x) { return '<div><b>' + x[1] + '</b><span>' + x[0] + '</span></div>'; }).join('');
+    var done = all.filter(function (p) { return p.statusDate === today() && p.status && p.status !== 'todo' && p.status !== 'skip'; }).length;
+    var fresh = all.filter(function (p) { return p.found === today(); }).length;
+    $('pp-sub').textContent = 'Goal: 3 hellos a day · ' + done + ' today' + (fresh ? ' · ' + fresh + ' new this morning' : '');
+    var due = all.filter(ppDue), hotN = all.filter(function (p) { return p.hot && p.status !== 'skip'; }).length;
+    var tabs = [['hot', 'Hottest', hotN], ['todo', 'To reach', st('todo')], ['due', 'Follow up', due.length], ['talking', 'In touch', st('requested') + st('connected') + st('replied') + st('chat')], ['all', 'All', all.length - st('skip')], ['skip', 'Skipped', st('skip')]];
+    $('pp-filters').innerHTML = tabs.map(function (x) { return '<button aria-pressed="' + (ppFilter === x[0]) + '" data-ppf="' + x[0] + '">' + x[1] + ' ' + x[2] + '</button>'; }).join('');
+    var rows = all.filter(function (p) {
+      var s = p.status || 'todo';
+      if (ppFilter === 'hot') return !!p.hot && s !== 'skip';
+      if (ppFilter === 'todo') return s === 'todo';
+      if (ppFilter === 'due') return !!ppDue(p);
+      if (ppFilter === 'talking') return ['requested', 'connected', 'replied', 'chat'].indexOf(s) > -1;
+      if (ppFilter === 'skip') return s === 'skip';
+      return s !== 'skip';
+    }).sort(function (a, b) { return ((b.hot ? 1 : 0) - (a.hot ? 1 : 0)) || ((a.priority || 3) - (b.priority || 3)) || ((b.found || '') < (a.found || '') ? -1 : (b.found || '') > (a.found || '') ? 1 : 0); });
+    $('pp-list').innerHTML = rows.length ? rows.map(function (p) {
+      var s = p.status || 'todo', link = /^https:\/\//.test(p.url || '') ? ' <a href="' + esc(p.url) + '" target="_blank" rel="noopener" aria-label="Open LinkedIn profile">LinkedIn ↗</a>' : '';
+      var job = p.jobId && jobs[p.jobId] ? jobs[p.jobId] : null, d = ppDue(p);
+      var c = '<span class="chip">' + esc(KIND[p.kind] || KIND.other) + '</span>';
+      if (p.hot) c += '<span class="chip hot">Hottest</span>';
+      if ((p.priority || 3) === 1) c += '<span class="chip good">Best bet</span>';
+      if (job) c += '<span class="chip">For: ' + esc(job.title) + (job.score ? ' · ' + (job.score | 0) + '%' : '') + '</span>';
+      if (d) c += '<span class="chip warn">' + esc(d) + '</span>';
+      if (p.found) c += '<span class="chip">Found ' + esc(shortDate(p.found)) + '</span>';
+      var sel = '<select class="sel" data-ppsel="' + esc(p.id) + '" aria-label="Status for ' + esc(p.name) + '">' + PST.map(function (o) { return '<option value="' + o[0] + '"' + (s === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>';
+      return '<div class="row s-' + (s === 'skip' ? 'hidden' : s === 'chat' || s === 'replied' ? 'applied' : '') + '"><div><div class="co">' + esc(p.name) + link + '</div><div class="role">' + esc([p.title, p.company].filter(Boolean).join(' · ')) + '</div><div class="meta">' + c + '</div>' +
+        (p.hotWhy ? '<div class="pp-why"><b>Why hot:</b> ' + esc(p.hotWhy) + '</div>' : '') + (p.why ? '<div class="pp-why">' + esc(p.why) + '</div>' : '') + (p.note ? '<div class="pp-note" id="ppn-' + esc(p.id) + '">' + esc(p.note) + '</div>' : '') + '</div>' +
+        '<div class="acts pacts">' + (p.note ? '<button class="mini" data-ppcopy="' + esc(p.id) + '">Copy note</button>' : '') + starBtn(p) + sel + '</div></div>';
+    }).join('') : '<div class="empty">' + (ppFilter === 'todo' ? 'Nobody waiting. The morning scan adds new people to reach each day.' : 'Nothing here.') + '</div>';
+  }
+  document.addEventListener('change', function (e) {
+    var t = e.target; if (!t.dataset || !t.dataset.ppsel || !people[t.dataset.ppsel] || !db) return;
+    undoStatusFor(t.dataset.ppsel);
+    var p = people[t.dataset.ppsel]; p.status = t.value; p.statusDate = today(); renderPeople(); if (q.trim()) renderSearch();
+    db.doc('people/' + p.id).update({ status: p.status, statusDate: p.statusDate }).catch(function () { $('sub').textContent = 'Could not save that change. Reload and try again.'; });
+    if (p.status === 'requested') toast('Nice. It will remind you in 7 days if there is no answer.');
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.ppf) { ppFilter = b.dataset.ppf; renderPeople(); }
+    if (b.dataset.fav) toggleFav(b.dataset.fav);
+    if (b.dataset.fvmail) {
+      var em = b.dataset.fvmail;
+      try { navigator.clipboard.writeText(em).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy email'; }, 1500); }, function () { toast('Select the email and copy it.'); }); } catch (_) { toast('Select the email and copy it.'); }
+    }
+    if (b.dataset.ppcopy && people[b.dataset.ppcopy]) {
+      var txt = people[b.dataset.ppcopy].note;
+      try { navigator.clipboard.writeText(txt).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy note'; }, 1500); }, function () { toast('Select the note and copy it.'); }); } catch (_) { toast('Select the note and copy it.'); }
+    }
+  });
+
+  // Market: one doc per run in market/<date>-<am|pm>-<scan|sites>, written by the two scheduled tasks.
+  var market = {};
+  function slotOf(iso) { var d = new Date(iso); return isNaN(d) ? null : (d.getHours() < 12 ? 'am' : 'pm'); }
+  function localDay(iso) { var d = new Date(iso); return isNaN(d) ? null : isoOf(d); }
+  function runKey(m) { return (m.date || '') + '-' + (m.slot || ''); }
+  function runGroups() {
+    var g = {};
+    Object.keys(market).forEach(function (k) { var m = market[k]; if (!m.date || !m.slot) return; var key = runKey(m); (g[key] = g[key] || { date: m.date, slot: m.slot, docs: [] }).docs.push(m); });
+    return g;
+  }
+  function runCard(grp, slot, date) {
+    var label = slot === 'am' ? 'Morning' : 'Afternoon', when = slot === 'am' ? 'about 6:20 and 11:20 a.m.' : 'about 4:20 p.m.';
+    if (!grp) {
+      var later = date === today() && ((slot === 'am' && new Date().getHours() < 12) || (slot === 'pm' && new Date().getHours() < 17));
+      return '<div class="mk-run empty-run"><div class="mk-top"><h3>' + label + '</h3><span>' + when + '</span></div><p>' + (later ? 'This run has not finished yet.' : 'No market note from this run.') + '</p></div>';
+    }
+    var scan = grp.docs.filter(function (d) { return d.task === 'scan'; })[0] || {}, sites = grp.docs.filter(function (d) { return d.task === 'sites'; })[0] || {};
+    var sum = function (f) { return grp.docs.reduce(function (n, d) { return n + (d[f] | 0); }, 0); };
+    var times = grp.docs.map(function (d) { return d.at ? new Date(d.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : ''; }).filter(Boolean).join(' and ');
+    var out = '<div class="mk-run"><div class="mk-top"><h3>' + label + '</h3><span>' + esc(times || when) + '</span></div>';
+    out += '<div class="mk-nums">' + [['Checked', sum('scanned')], ['New', sum('newJobs')], ['Summer', sum('newSummer')], ['Packages', sum('packages')]].map(function (x) { return '<div><b>' + x[1] + '</b><span>' + x[0] + '</span></div>'; }).join('') + '</div>';
+    var head = scan.headline || sites.headline; if (head) out += '<p><b>' + esc(head) + '</b></p>';
+    if (scan.desc) out += '<p><b>What was posted:</b> ' + esc(scan.desc) + '</p>';
+    if (scan.read) out += '<p><b>Market read:</b> ' + esc(scan.read) + '</p>';
+    if (sites.desc) out += '<p><b>Career sites and career office:</b> ' + esc(sites.desc) + '</p>';
+    return out + '</div>';
+  }
+  function renderMarket(all) {
+    var g = runGroups(), keys = Object.keys(g).sort().reverse();
+    var day = keys.length ? g[keys[0]].date : today();
+    if (day < today() && new Date().getHours() >= 9) day = today();
+    $('mk-sub').textContent = day === today() ? 'Today' : shortDate(day);
+    $('mk-today').innerHTML = runCard(g[day + '-am'], 'am', day) + runCard(g[day + '-pm'], 'pm', day);
+    var past = []; keys.forEach(function (k) { var d = g[k].date; if (d < day && past.indexOf(d) < 0) past.push(d); });
+    $('mk-hist').innerHTML = past.slice(0, 7).map(function (d) {
+      return '<details><summary>' + esc(new Date(d + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })) + '</summary><div class="mk">' + runCard(g[d + '-am'], 'am', d) + runCard(g[d + '-pm'], 'pm', d) + '</div></details>';
+    }).join('');
+    var rows = [], mx = 1;
+    for (var i = 6; i >= 0; i--) {
+      var d = addDays(today(), -i), am = 0, pm = 0;
+      all.forEach(function (j) { if (!j.firstSeen || j.status === 'hidden' || localDay(j.firstSeen) !== d) return; if (slotOf(j.firstSeen) === 'am') am++; else pm++; });
+      mx = Math.max(mx, am + pm); rows.push({ l: i === 0 ? 'Today' : new Date(d + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' }), am: am, pm: pm, parts: [{ n: am, c: 'i-am' }, { n: pm, c: 'i-pm' }] });
+    }
+    $('mk-days').innerHTML = bars(rows, mx, function (r) { return r.am + ' / ' + r.pm; });
+  }
   function renderTrends(all) {
+    renderMarket(all); renderPeople();
     var t = trends || {};
     $('tr-upd').textContent = t.updated ? 'Updated ' + t.updated : '';
-    $('tr-head').textContent = t.headline || 'The daily scan writes the market read here after its first run.';
+    $('tr-head').textContent = t.headline || 'The Monday scan writes the weekly read here.';
     $('tr-seek').innerHTML = (t.seek || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     var emp = (t.employers || []).slice(0, 12), em = Math.max(1, emp.reduce(function (m, e) { return Math.max(m, e.summer + e.other); }, 1));
     $('tr-emp').innerHTML = emp.length ? bars(emp.map(function (e) { return { l: e.name, s: e.summer, o: e.other, parts: [{ n: e.summer, c: 'i-sum' }, { n: e.other, c: 'i-win' }] }; }), em, function (r) { return r.s + ' / ' + r.o; }) : '<div class="empty">No data yet.</div>';
@@ -546,25 +943,83 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
     }).join('') : '<div class="empty">' + (evFilter === 'open' ? 'No open events yet. The daily scan adds employer events and checks that registration is still open.' : 'Nothing here.') + '</div>';
   }
 
+  function renderInsight() {
+    var el = $('pp-insight');
+    if (!insight || !insight.headline) { el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = '<b>' + esc(insight.headline) + '</b>' + (insight.lines || []).map(function (l) { return '<div>' + esc(l) + '</div>'; }).join('') + (insight.updated ? '<div class="sub">Checked ' + esc(insight.updated) + '</div>' : '');
+  }
+  // Search: people and jobs together, best match first.
+  function hit(t, w) {
+    t = String(t == null ? '' : t).toLowerCase(); if (!t) return 0;
+    if (t === w) return 100;
+    if (t.indexOf(w) === 0) return 85;
+    if (t.split(/[^a-z0-9]+/).some(function (x) { return x.indexOf(w) === 0; })) return 70;
+    return t.indexOf(w) > -1 ? 45 : 0;
+  }
+  function relOf(words, prim, sec) {
+    var total = 0;
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i], best = 0;
+      prim.forEach(function (t) { best = Math.max(best, hit(t, w)); });
+      sec.forEach(function (t) { best = Math.max(best, hit(t, w) * 0.4); });
+      if (!best) return 0;
+      total += best;
+    }
+    return total;
+  }
+  function ppRow(p) {
+    var s = p.status || 'todo', link = /^https:\/\//.test(p.url || '') ? ' <a href="' + esc(p.url) + '" target="_blank" rel="noopener" aria-label="Open LinkedIn profile">LinkedIn ↗</a>' : '';
+    var job = p.jobId && jobs[p.jobId] ? jobs[p.jobId] : null, d = ppDue(p);
+    var c = '<span class="chip">Person</span><span class="chip">' + esc(KIND[p.kind] || KIND.other) + '</span>';
+    if (p.hot) c += '<span class="chip hot">Hottest</span>';
+    if (job) c += '<span class="chip">For: ' + esc(job.title) + '</span>';
+    if (d) c += '<span class="chip warn">' + esc(d) + '</span>';
+    var sel = '<select class="sel" data-ppsel="' + esc(p.id) + '" aria-label="Status for ' + esc(p.name) + '">' + PST.map(function (o) { return '<option value="' + o[0] + '"' + (s === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>';
+    return '<div class="row s-' + (s === 'skip' ? 'hidden' : s === 'chat' || s === 'replied' ? 'applied' : '') + '"><div><div class="co">' + esc(p.name) + link + '</div><div class="role">' + esc([p.title, p.company].filter(Boolean).join(' · ')) + '</div><div class="meta">' + c + '</div>' +
+      (p.hotWhy ? '<div class="pp-why"><b>Why hot:</b> ' + esc(p.hotWhy) + '</div>' : '') + (p.note ? '<div class="pp-note">' + esc(p.note) + '</div>' : '') + '</div>' +
+      '<div class="acts pacts">' + (p.note ? '<button class="mini" data-ppcopy="' + esc(p.id) + '">Copy note</button>' : '') + starBtn(p) + sel + '</div></div>';
+  }
+  function renderSearch() {
+    var words = q.toLowerCase().split(/\s+/).filter(Boolean), out = [];
+    if (!words.length) return;
+    var wantHidden = words.indexOf('hidden') > -1 || words.indexOf('hide') > -1;
+    Object.keys(people).forEach(function (k) {
+      var p = people[k], s = p.status || 'todo', lab = (PST.filter(function (o) { return o[0] === s; })[0] || [])[1];
+      var r = relOf(words, [p.name, p.company, p.title], [KIND[p.kind], lab, p.why, p.hot ? 'hottest hot' : '', 'person people contact']);
+      if (r) out.push({ r: r + (p.hot ? 12 : 0) + (s === 'replied' ? 6 : 0), h: ppRow(p) });
+    });
+    list().forEach(function (j) {
+      var s = eff(j); if (s === 'hidden' && !wantHidden) return;
+      var r = relOf(words, [j.company, j.title], [j.location, STATUS_LABEL[s] || s, j.recruiter && j.recruiter.name, j.flags, j.lane, j.term === 'summer' ? window.KIT.term.toLowerCase() : '', 'job posting']);
+      if (r) out.push({ r: r + (isTodo(j) ? 8 : 0) + (j.score | 0) / 10, h: rowHtml(j, true) });
+    });
+    out.sort(function (a, b) { return b.r - a.r; });
+    $('sr-sub').textContent = out.length ? out.length + ' found · best matches first' : '';
+    $('sr-list').innerHTML = out.length ? out.slice(0, 60).map(function (x) { return x.h; }).join('') : '<div class="empty">Nothing matches "' + esc(q) + '".</div>';
+  }
+
   var lines = ['Nice. One more sent.', 'Sent. Keep the pace.', 'Another one out the door.', 'Done. Next one.'];
   function setStatus(id, key, on, rect) {
     var j = jobs[id]; if (!j || !db) return;
     var prev = j.status && ['new', 'ready'].indexOf(j.status) > -1 ? j.status : (j.folder ? 'ready' : 'new');
     var upd = on ? { status: key, statusDate: today() } : { status: prev, statusDate: today() };
     if (on && key === 'applied') upd.appliedDate = today();
+    undoJobFor(id);
     Object.assign(j, upd); flashId = id; render(); setTimeout(function () { flashId = null; }, 900);
     if (on && key === 'applied') {
       var n = renderGoal(list());
       confetti(rect);
       toast(n >= goal ? 'Weekly goal hit. ' + n + ' applications this week.' : lines[n % lines.length] + ' ' + n + ' of ' + goal + ' this week.');
     }
-    db.doc('jobs/' + id).update(upd).catch(function () { $('sub').textContent = 'Could not save that change. Reload and try again.'; });
+    queuedUpdate('jobs/' + id, upd, saveFailed);
   }
   document.addEventListener('change', function (e) {
     var t = e.target;
     if (t.dataset && t.dataset.evsel && events[t.dataset.evsel] && db) {
+      undoEventFor(t.dataset.evsel);
       var ev = events[t.dataset.evsel]; ev.status = t.value; renderEvents();
-      db.doc('events/' + ev.id).update({ status: ev.status }).catch(function () { $('sub').textContent = 'Could not save that change. Reload and try again.'; });
+      queuedUpdate('events/' + ev.id, { status: ev.status }, saveFailed);
       if (ev.status === 'going') toast('Marked as going. Register on the event page if you have not yet.');
     }
     if (t.dataset && t.dataset.sel) { var v = t.value, jid = t.dataset.sel, rect = t.getBoundingClientRect(); if (v === 'open') setStatus(jid, 'applied', false); else setStatus(jid, v, true, rect); }
@@ -572,7 +1027,14 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.f) { filter = b.dataset.f; q = ''; $('gq').value = ''; render(); }
-    if (b.dataset.tab) showTab(b.dataset.tab);
+    if (b.dataset.stat) {
+      q = ''; $('gq').value = ''; $('gq-k').hidden = false;
+      if (b.dataset.stat === 'ready') showTab('ready'); else { filter = b.dataset.stat; showTab('jobs'); }
+      render();
+      var tgt = b.dataset.stat === 'ready' ? $('view-ready') : $('filters');
+      if (tgt) tgt.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    }
+    if (b.dataset.tab) { q = ''; $('gq').value = ''; $('gq-k').hidden = false; showTab(b.dataset.tab); render(); }
     if (b.dataset.evf) { evFilter = b.dataset.evf; renderEvents(); }
     if (b.dataset.goal) {
       goal = Math.max(1, Math.min(50, goal + parseInt(b.dataset.goal, 10)));
@@ -589,35 +1051,39 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
       try { navigator.clipboard.writeText(p).then(done, function () { b.textContent = p; }); } catch (_) { b.textContent = p; }
     }
   });
-  document.addEventListener('input', function (e) { if (e.target.id === 'gq') { q = e.target.value; showTab('jobs'); render(); $('gq-k').hidden = !!q; } });
-  // Option+1 to 5 (Alt on Windows) switch tabs. Listens on the window in the capture phase so nothing else can swallow it,
+  document.addEventListener('input', function (e) {
+    if (e.target.id !== 'gq') return;
+    q = e.target.value; $('gq-k').hidden = !!q;
+    if (q.trim()) { TAB_KEYS.forEach(function (k) { $('view-' + k).hidden = true; }); $('view-search').hidden = false; }
+    else { showTab(curTab); }
+    render(); if (q.trim()) renderSearch();
+  });
+  // Option+1 to 8 (Alt on Windows) switch tabs, in the same order as the tab bar. Listens on the window in the capture phase so nothing else can swallow it,
   // and matches the physical key (e.code), because Option+number types a symbol on a Mac. Also accepts e.key / keyCode as a fallback.
-  var TAB_KEYS = ['hot', 'jobs', 'events', 'timeline', 'trends'];
+  var TAB_KEYS = ['hot', 'ready', 'jobs', 'events', 'timeline', 'trends', 'people', 'fav'];
   function tabKeyIndex(e) {
-    var m = /^(?:Digit|Numpad)([1-5])$/.exec(e.code || '');
+    var m = /^(?:Digit|Numpad)([1-8])$/.exec(e.code || '');
     if (m) return +m[1] - 1;
-    if (e.keyCode >= 49 && e.keyCode <= 53) return e.keyCode - 49;
-    if (e.keyCode >= 97 && e.keyCode <= 101) return e.keyCode - 97;
+    if (e.keyCode >= 49 && e.keyCode <= 56) return e.keyCode - 49;
+    if (e.keyCode >= 97 && e.keyCode <= 104) return e.keyCode - 97;
     return -1;
   }
   window.addEventListener('keydown', function (e) {
     if (!e.altKey || e.ctrlKey || e.metaKey) return;
     var i = tabKeyIndex(e);
     if (i < 0) return;
-    e.preventDefault(); e.stopPropagation(); showTab(TAB_KEYS[i]);
+    e.preventDefault(); e.stopPropagation(); q = ''; $('gq').value = ''; $('gq-k').hidden = false; showTab(TAB_KEYS[i]); render();
   }, true);
   // Keyboard events only reach the page when it has focus: take focus on load and on any tap or click.
   function takeFocus() { try { window.focus(); if (document.activeElement === document.body || !document.activeElement) { document.body.setAttribute('tabindex', '-1'); document.body.focus({ preventScroll: true }); } } catch (_) {} }
   window.addEventListener('load', takeFocus); document.addEventListener('pointerdown', takeFocus, true); takeFocus();
   document.addEventListener('keydown', function (e) {
     var tag = (document.activeElement && document.activeElement.tagName) || '';
-    if (e.key === '/' && tag !== 'INPUT' && tag !== 'SELECT') { e.preventDefault(); $('gq').focus(); }
-    if (e.key === 'Escape' && document.activeElement === $('gq')) { $('gq').value = ''; q = ''; $('gq-k').hidden = false; $('gq').blur(); render(); }
+    if (e.key === '/' && tag !== 'INPUT' && tag !== 'SELECT' && tag !== 'TEXTAREA') { e.preventDefault(); $('gq').focus(); }
+    if (e.key === 'Escape' && document.activeElement === $('gq')) { $('gq').value = ''; q = ''; $('gq-k').hidden = false; $('gq').blur(); showTab(curTab); render(); }
   });
 
   render();
-  if (qs.get('tab')) showTab(qs.get('tab'));
-  if (qs.get('theme')) document.documentElement.setAttribute('data-theme', qs.get('theme'));
   (async function () {
     try { db = (window.claude && window.claude.use) ? await window.claude.use('db') : await window.demoDb(); } catch (e) { db = null; }
     if (!db) { $('sub').textContent = 'Saved data is not available in this view.'; return; }
@@ -628,8 +1094,39 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
     db.collection('events').onSnapshot(function (snap) {
       events = {}; snap.docs.forEach(function (d) { var v = Object.assign({}, d.data()); v.id = d.id; if (v.date) events[d.id] = v; }); renderEvents();
     }, dbErr);
+    db.collection('people').onSnapshot(function (snap) {
+      people = {}; snap.docs.forEach(function (d) { var v = Object.assign({}, d.data()); v.id = d.id; people[d.id] = v; }); renderPeople(); renderReady(list()); if (q.trim()) renderSearch();
+    }, dbErr);
+    db.collection('favs').onSnapshot(function (snap) {
+      favs = {}; snap.docs.forEach(function (d) { favs[d.id] = Object.assign({}, d.data()); }); renderPeople(); if (q.trim()) renderSearch();
+    }, dbErr);
+    db.collection('contacts').onSnapshot(function (snap) {
+      contacts = {}; snap.docs.forEach(function (d) { contacts[d.id] = Object.assign({}, d.data()); }); renderFav();
+    }, dbErr);
+    db.collection('market').onSnapshot(function (snap) {
+      market = {}; snap.docs.forEach(function (d) { market[d.id] = Object.assign({}, d.data()); }); renderTrends(list());
+    }, dbErr);
+    db.doc('insights/people').onSnapshot(function (d) { insight = d.exists ? Object.assign({}, d.data()) : null; renderInsight(); }, function () {});
     db.doc('trends/summer').onSnapshot(function (d) { trends = d.exists ? Object.assign({}, d.data()) : null; render(); }, dbErr);
   })();
+})();
+</script>
+<script>
+// Desktop app icon: a target. Only the installed app has desktop.app; everywhere else this does nothing.
+(async function () {
+  try {
+    if (!window.claude) return; var desktop = await window.claude.use('desktop');
+    if (!desktop || !desktop.app) return;
+    var c = document.createElement('canvas'); c.width = c.height = 256;
+    var g = c.getContext('2d');
+    // Rounded square with a transparent margin, like other Mac icons.
+    g.beginPath(); g.moveTo(72, 24); g.arcTo(232, 24, 232, 232, 48); g.arcTo(232, 232, 24, 232, 48); g.arcTo(24, 232, 24, 24, 48); g.arcTo(24, 24, 232, 24, 48); g.closePath();
+    g.fillStyle = '#1d3b6f'; g.fill();
+    g.strokeStyle = '#ffffff'; g.lineWidth = 14;
+    [66, 32].forEach(function (r) { g.beginPath(); g.arc(128, 128, r, 0, 2 * Math.PI); g.stroke(); });
+    g.beginPath(); g.arc(128, 128, 11, 0, 2 * Math.PI); g.fillStyle = '#f2b63c'; g.fill();
+    await desktop.app.dock.setIcon(c.toDataURL('image/png'));
+  } catch (e) { console.error(e); }
 })();
 </script>
 

@@ -24,3 +24,12 @@ company, title, type, date, time, location, url, registration (`open`, `none`, `
 
 ## `trends/summer`
 updated, headline, seek (list of short tips), employers (`{name, summer, other}`), history (`{name, y25, y26}`), skills (`{name, n}`), skillBase.
+
+## `people/<name-company>`
+`name, title, company, url, kind (alum|recruiter|manager|analyst|peer|other), priority (1-3), jobId, why, note, next, status (todo|requested|connected|replied|chat|skip), statusDate, found`
+
+## `favs/<person id>` and `contacts/<person id>`
+`favs`: `at, group (m1|m2|m3, a hello every 30, 60 or 90 days), lastContact`. `contacts`: `email, notes, updated`.
+
+## `market/<date>-<am|pm>-<scan|sites>` and `insights/people`
+`market`: `at, task, slot, headline, desc, read, scanned, newJobs, newSummer, packages`. `insights/people`: `headline, lines[], updated`.

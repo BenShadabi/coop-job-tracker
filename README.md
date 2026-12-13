@@ -4,6 +4,8 @@ A one-page tracker for a student co-op search. It puts the **newest postings fir
 
 ![Demo: the Hottest tab, marking a role as applied, then the Jobs, Events, Timeline and Trends tabs](docs/img/demo.gif)
 
+Set your own name, region and term in `config.js`.
+
 **Try it now:** open `index.html` in a browser (or run `python3 -m http.server` in this folder and visit `localhost:8000`). It starts with made-up postings, so you can click everything. Your clicks are saved in your browser only.
 
 ## What it does
@@ -15,10 +17,13 @@ A one-page tracker for a student co-op search. It puts the **newest postings fir
 | **Events** | Info sessions, fairs and coffee chats with registration state, cost, who you will meet and why to go. |
 | **Timeline** | What you did and when, newest first. |
 | **Trends** | Who is hiring, which skills postings ask for, and a short market read. |
+| **People** | Outreach list: alumni, recruiters and managers, a draft note for each, and status from To reach to Chat booked. |
+| **Favorites** | People to stay in touch with, with a reminder for the next hello. |
+| **Ready** | Application packages that are built and waiting for you to send. |
 
 Also: a weekly application goal with a streak, and light and dark themes.
 
-**Keyboard:** `Option+1` to `Option+5` (`Alt+1` to `Alt+5` on Windows) jump to Hottest, Jobs, Events, Timeline and Trends. `/` focuses the search box and `Esc` clears it.
+**Keyboard:** `Option+1` to `Option+8` (`Alt+1` to `Alt+8` on Windows) jump to the tabs. `/` focuses the search box and `Esc` clears it.
 
 | Hottest | Events |
 |---|---|
